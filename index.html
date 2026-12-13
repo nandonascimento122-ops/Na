@@ -220,7 +220,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
   <label for="t">Título do livro</label><input id="t" maxlength="90">
   <label for="a">Autor</label><input id="a" maxlength="60">
   <label for="c">Categoria</label>
-  <select id="c"><option>Infantil</option><option>Ficção</option><option>Educação</option><option>Negócios</option><option>Saúde</option><option>Tecnologia</option><option>Poesia</option><option>Clássicos</option><option>Outro</option></select>
+  <select id="c"><option>Infantil</option><option>Ficção</option><option>Educação</option><option>Negócios</option><option>Saúde</option><option>Tecnologia</option><option>Poesia</option><option>Outro</option></select>
   <label for="p">Preço (R$)</label><input id="p" type="number" min="1" step="0.01">
   <label for="sn">Seu nome</label><input id="sn" maxlength="60">
   <label for="sc">Seu e-mail ou WhatsApp</label><input id="sc" maxlength="60">
@@ -299,12 +299,6 @@ var seed=[
  livro(106,"Luna e a Escada para a Lua","Saga da Luna",9.9,"Livro 6: degrau por degrau, até pertinho da lua."),
  livro(107,"Luna e a Última Estrela","Saga da Luna",9.9,"Livro 7: o final da saga, a última estrela volta ao céu."),
  livro(301,"Clara e o Jardim das Horas Perdidas","Capítulos 8-12 anos",14.9,"Fantasia em capítulos (110 páginas) para 8 a 12 anos: Clara, o grilo de latão Pim e o jardim onde o tempo se perde.","NOVO"),
- {id:401,t:"Dom Casmurro",a:"Machado de Assis",c:"Clássicos",p:6.9,d:"Clássico da literatura brasileira (domínio público)."},
- {id:402,t:"Memórias Póstumas de Brás Cubas",a:"Machado de Assis",c:"Clássicos",p:6.9,d:"Clássico da literatura brasileira (domínio público)."},
- {id:403,t:"O Cortiço",a:"Aluísio Azevedo",c:"Clássicos",p:6.9,d:"Clássico da literatura brasileira (domínio público)."},
- {id:404,t:"Iracema",a:"José de Alencar",c:"Clássicos",p:4.9,d:"Clássico da literatura brasileira (domínio público)."},
- {id:405,t:"Reinações de Narizinho",a:"Monteiro Lobato",c:"Clássicos",p:5.9,d:"Clássico infantil brasileiro (domínio público)."},
- {id:406,t:"Os Sertões",a:"Euclides da Cunha",c:"Clássicos",p:7.9,d:"Clássico da literatura brasileira (domínio público)."}
 ];
 var books=seed.slice(),cart=[],cat="Todos",pend=null;
 try{var sc=JSON.parse(localStorage.getItem("estante_cart")||"[]");if(Array.isArray(sc))cart=sc.filter(function(id){return seed.some(function(b){return b.id===id})})}catch(e){}
