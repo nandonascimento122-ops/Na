@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rádio Estante — Historinhas para Dormir</title>
+<meta name="description" content="Rádio web infantil com historinhas e cantigas originais de Willy Wonka.">
+<style>body{margin:0;font-family:system-ui;background:#101736;color:#fff}main{max-width:720px;margin:auto;padding:24px}img{width:100%;border-radius:20px}h1{font-size:32px}button{background:#ffd166;border:0;padding:14px 22px;border-radius:999px;font-size:18px;font-weight:700}li{padding:10px;border-bottom:1px solid #ffffff22;cursor:pointer}a{color:#ffd166}</style></head>
+<body><main><img src="radio-capa.jpg" alt="Historinhas para Dormir"><h1>📻 Rádio Estante</h1>
+<p>Historinhas e cantigas originais para crianças, por Willy Wonka.</p>
+<h2 id="titulo">Aperte o play</h2><audio id="player" controls style="width:100%"></audio>
+<p><button onclick="tocar(0)">▶ Ouvir a rádio</button> <button onclick="proxima()">Próxima ⏭</button></p>
+<ol id="lista"></ol>
+<p>📚 Livros na loja: <a href="https://converterfoto.com.br/">converterfoto.com.br</a></p></main>
+<script>
+const faixas=[
+"01-cantiga-de-ninar-do-tico.mp3","02-tico-e-o-medo-do-escuro-historinha.mp3","03-cantiga-da-luna.mp3","04-tico-e-a-raiva-que-fazia-fumaca-historinha.mp3","05-tico-e-o-primeiro-dia-na-escola-historinha.mp3","06-tico-aprende-a-esperar-historinha.mp3","07-tico-e-a-saudade-da-vovo-historinha.mp3","08-tico-nao-quer-dormir-historinha.mp3","09-tico-e-o-ciume-da-irmazinha-historinha.mp3","10-tico-aprende-a-dividir-historinha.mp3","11-tico-e-a-vergonha-de-falar-historinha.mp3","12-luna-e-o-bosque-que-canta-historinha.mp3","13-luna-e-o-lago-do-espelho-historinha.mp3","14-dragaozinho-que-nao-sabia-voar-historinha.mp3","15-cantiga-do-faisca.mp3","16-cantiga-respira-um-dois-tres.mp3","17-cantiga-da-estrela-corajosa.mp3","18-cantiga-boa-noite-floresta.mp3","19-tico-diz-a-verdade-historinha.mp3","20-tico-e-a-tristeza-que-veio-visitar-historinha.mp3","21-tico-cuida-da-floresta-historinha.mp3","22-tico-e-o-barulho-da-tempestade-historinha.mp3","23-tico-aprende-a-dizer-nao-historinha.mp3","24-tico-e-o-amigo-diferente-historinha.mp3","25-tico-perdeu-seu-brinquedo-favorito-historinha.mp3","26-tico-e-a-grande-mudanca-historinha.mp3","27-tico-e-a-festa-das-20-estrelas-historinha.mp3","28-luna-e-a-biblioteca-das-historias-dorminhocas-historinha.mp3","29-luna-e-o-jardim-das-flores-da-lua-historinha.mp3","30-luna-e-a-escada-para-a-lua-historinha.mp3","31-luna-e-a-ultima-estrela-historinha.mp3","32-faisca-e-a-corrida-das-nuvens-historinha.mp3","33-faisca-e-a-ponte-de-arco-iris-historinha.mp3","34-faisca-e-o-farol-das-mares-historinha.mp3","35-faisca-e-a-caverna-dos-cristais-cantantes-historinha.mp3","36-faisca-e-a-montanha-de-neve-macia-historinha.mp3","37-faisca-e-o-festival-das-lanternas-historinha.mp3","38-faisca-e-o-ceu-de-todas-as-cores-historinha.mp3","39-cantiga-da-verdade-e-do-coracao-leve.mp3","40-cantiga-das-lanternas-do-vale.mp3"];
+let i=0;const p=document.getElementById('player'),t=document.getElementById('titulo'),l=document.getElementById('lista');
+function nome(f){return f.replace(/^\d+-/,'').replace(/-historinha\.mp3$/,'').replace(/\.mp3$/,'').replaceAll('-',' ')}
+faixas.forEach((f,n)=>{const li=document.createElement('li');li.textContent=nome(f);li.onclick=()=>tocar(n);l.appendChild(li)});
+function tocar(n){i=n;p.src='faixas/'+faixas[i];t.textContent=nome(faixas[i]);p.play()}
+function proxima(){tocar((i+1)%faixas.length)}
+p.onended=proxima;
+</script></body></html>
