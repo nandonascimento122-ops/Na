@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
   <a class="logo" href="#topo">Estante<small>EBOOKS DE QUEM ESCREVE</small></a>
   <nav aria-label="Principal">
     <button id="btnConvTop" type="button">Conversor grátis</button>
-    <button id="btnSell" type="button">Vender ebook</button>
+    <button id="btnSell" type="button">Publique seu livro</button>
     <button id="btnCart" class="pri" type="button">Carrinho (<span id="count">0</span>)</button>
   </nav>
 </header>
@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
 <section class="bloco" id="autores">
   <h2>Para autores: venda seu ebook aqui</h2>
   <p class="sub">Você recebe <strong>90% de cada venda</strong>, repassado por Pix pela loja. Sem exclusividade: seu livro pode estar em outras lojas ao mesmo tempo. Envie os dados do livro e o arquivo (PDF ou EPUB) na conversa, e a loja coloca na vitrine.</p>
-  <button class="pri" id="btnSell2" type="button">Publicar meu ebook</button>
+  <button class="pri" id="btnSell2" type="button">Publique seu livro</button>
 </section>
 
 <section class="bloco" id="faq">
@@ -430,7 +430,7 @@ $("goPix").onclick=function(){
 $("paid").onclick=function(){cart=[];save();renderCart();$("dPix").close();toast("Obrigado! Mande o comprovante do Pix na conversa do pedido.")};
 
 function abrirSell(){$("dSell").showModal()}
-$("btnSell").onclick=abrirSell;$("btnSell2").onclick=abrirSell;
+$("btnSell").onclick=function(){location.href="autor.html"};$("btnSell2").onclick=function(){location.href="autor.html"};
 $("closeSell").onclick=function(){$("dSell").close()};
 $("sendSell").onclick=function(){
  var t=$("t").value.trim(),preco=parseFloat($("p").value);
