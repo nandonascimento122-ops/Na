@@ -93,19 +93,58 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
 .cres div{flex:1;min-width:0;overflow-wrap:anywhere}
 .dl{padding:8px 12px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font:600 .9rem "Bricolage Grotesque",sans-serif;white-space:nowrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.shelf{height:160px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}}
+
+/* ===== Frente estilo livraria grande (visual próprio da Estante) ===== */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
+header{position:static;border-bottom:0;padding:14px 0 10px}
+.buscaTopo{flex:1 1 320px;display:flex;gap:8px;align-items:center}
+.buscaTopo input{flex:1;padding:14px 18px;border-radius:999px;border:2px solid var(--ink);font-size:1.02rem;background:var(--card)}
+.buscaTopo button{border-radius:999px;padding:12px 20px}
+.catstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.catstrip::-webkit-scrollbar{display:none}
+.catstrip button{white-space:nowrap;border-radius:999px;border-color:var(--line);padding:8px 16px;min-height:40px;background:var(--card)}
+.catstrip button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,220px);gap:18px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x proximity}
+.rail .book{scroll-snap-align:start}
+.blocoHead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.blocoHead a{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;text-decoration:none}
+.confianca{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 6px;margin:6px 0 10px}
+.confianca div{padding:14px 18px}
+.confianca b{font-family:"Bricolage Grotesque",sans-serif;display:block;font-size:1.02rem}
+.confianca span{opacity:.82;font-size:.92rem}
+.autorBanner{background:linear-gradient(120deg,var(--teal),#0a4f49);color:#fff;border-radius:18px;padding:34px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;margin:26px 0}
+.autorBanner h2{margin:0 0 10px;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;letter-spacing:-.02em}
+.autorBanner p{margin:0 0 18px;opacity:.92;max-width:52ch}
+.autorBanner .ganho{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:20px;text-align:center}
+.autorBanner .ganho b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem;display:block;line-height:1}
+.autorBanner button.pri{font-size:1.05rem;padding:14px 26px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-bottom:18px}
+footer h3{margin:0 0 8px;color:var(--ink);font-size:1rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:5px 0}
+footer a{text-decoration:none}
+.termos{border-top:1px solid var(--line);padding-top:14px;font-size:.86rem}
+@media(max-width:860px){header{flex-wrap:wrap}.buscaTopo{order:3;flex-basis:100%}.autorBanner{grid-template-columns:1fr;padding:26px 20px}.rail{grid-auto-columns:minmax(160px,72vw)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="topbar">
 <header>
   <a class="logo" href="#topo">Estante<small>EBOOKS DE QUEM ESCREVE</small></a>
+  <form class="buscaTopo" id="formBusca" role="search">
+    <input id="qTop" type="search" placeholder="Buscar livro, saga, tema ou autor..." aria-label="Buscar na Estante">
+    <button class="pri" type="submit">Buscar</button>
+  </form>
   <nav aria-label="Principal">
-    <button id="btnConvTop" type="button">Conversor grátis</button>
     <button id="btnSell" type="button">Publique seu livro</button>
+    <button id="btnWaTop" class="wa" type="button">WhatsApp</button>
     <button id="btnCart" class="pri" type="button">Carrinho (<span id="count">0</span>)</button>
   </nav>
 </header>
+<nav class="catstrip" id="catstrip" aria-label="Categorias e sagas"></nav>
+</div>
 
 <main id="topo">
 <section class="hero">
@@ -121,15 +160,33 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
   <div class="shelf" id="shelf" aria-hidden="true"></div>
 </section>
 
-<div class="provas" aria-label="Vantagens da loja">
-  <div class="prova"><b>R$ 6,00 por venda para o autor</b><span>Quem escreve recebe R$ 6,00 por venda, por Pix.</span></div>
-  <div class="prova"><b>Pix, sem cartão</b><span>Pague com Pix e envie o comprovante na conversa do pedido.</span></div>
-  <div class="prova"><b>Entrega digital</b><span>O ebook chega no seu WhatsApp ou e-mail após a confirmação.</span></div>
-  <div class="prova"><b>Preço justo</b><span>Livros infantis a R$ 9,90 e sagas completas com desconto.</span></div>
+<div class="confianca" aria-label="Vantagens da loja">
+  <div><b>Pagamento por Pix</b><span>Sem cartão e sem cadastro: pague com Pix na finalização.</span></div>
+  <div><b>Entrega digital</b><span>Após a confirmação do Pix, o ebook chega no seu WhatsApp ou e-mail.</span></div>
+  <div><b>Prévia grátis</b><span>Veja até 5 páginas de cada ebook antes de comprar.</span></div>
+  <div><b>Autor ganha R$ 6,00</b><span>Quem escreve recebe R$ 6,00 por venda, pagos por Pix.</span></div>
 </div>
 
+<section class="bloco" id="destaques">
+  <div class="blocoHead"><h2>Destaques da Estante</h2><a href="#catalogo">Ver catálogo completo →</a></div>
+  <p class="sub">As sagas completas com desconto e o livro de capítulos para leitores de 8 a 12 anos.</p>
+  <div class="rail" id="railDestaques"></div>
+</section>
+
+<section class="bloco" id="novidades">
+  <div class="blocoHead"><h2>Novidades</h2><a href="#catalogo">Ver tudo →</a></div>
+  <p class="sub">Os lançamentos mais recentes: Princesa das Marés e os capítulos finais do Milo.</p>
+  <div class="rail" id="railNovidades"></div>
+</section>
+
+<section class="bloco" id="procurados">
+  <div class="blocoHead"><h2>Mais procurados</h2><a href="#catalogo">Ver tudo →</a></div>
+  <p class="sub">Os queridinhos para ler antes de dormir: Tico e Luna, sobre emoções e coragem.</p>
+  <div class="rail" id="railProcurados"></div>
+</section>
+
 <section class="bloco" id="catalogo">
-  <h2>Catálogo</h2>
+  <div class="blocoHead"><h2>Catálogo completo</h2><span class="meta" id="contagem"></span></div>
   <p class="sub">Escolha por saga ou busque pelo tema que seu filho está vivendo: medo do escuro, raiva, ciúme, primeiro dia de escola...</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Buscar por título, tema ou autor" aria-label="Buscar ebook">
@@ -159,10 +216,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
   </div>
 </section>
 
-<section class="bloco" id="autores">
-  <h2>Para autores: venda seu ebook aqui</h2>
-  <p class="sub">Você recebe <strong>R$ 6,00 por venda</strong>, repassado por Pix pela loja. Sem exclusividade: seu livro pode estar em outras lojas ao mesmo tempo. Envie os dados do livro e o arquivo (PDF ou EPUB) na conversa, e a loja coloca na vitrine.</p>
-  <button class="pri" id="btnSell2" type="button">Publique seu livro</button>
+<section class="autorBanner" id="autores" aria-label="Para autores">
+  <div>
+    <h2>Escreveu um livro? Publique na Estante.</h2>
+    <p>Envie seu ebook, passe pela aprovação da loja e comece a vender para leitores de todo o Brasil. Sem taxa de entrada e sem exclusividade: seu livro pode estar em outras lojas ao mesmo tempo.</p>
+    <button class="pri" id="btnSell2" type="button">Publique seu livro</button>
+  </div>
+  <div class="ganho"><span>Você ganha</span><b>R$ 6,00</b><span>por venda, pagos por Pix</span></div>
 </section>
 
 <section class="bloco" id="faq">
@@ -177,8 +237,39 @@ footer{border-top:1px solid var(--line);padding:26px 0 10px;color:var(--mute);fo
 </main>
 
 <footer>
-  <p><strong>Estante</strong> — ebooks de quem escreve, para quem lê. Pagamentos via Pix para a chave da loja; a confirmação é manual e a entrega é digital (WhatsApp ou e-mail).</p>
-  <p><a href="#catalogo">Catálogo</a> · <a href="#como">Como comprar</a> · <a href="#autores">Para autores</a> · <a href="#faq">Perguntas frequentes</a></p>
+  <div class="cols">
+    <div>
+      <h3>Estante</h3>
+      <p>Ebooks de quem escreve, para quem lê. Livros infantis ilustrados e independentes, com pagamento por Pix e entrega digital.</p>
+    </div>
+    <div>
+      <h3>Loja</h3>
+      <ul>
+        <li><a href="#destaques">Destaques</a></li>
+        <li><a href="#novidades">Novidades</a></li>
+        <li><a href="#catalogo">Catálogo completo</a></li>
+        <li><a href="#como">Como comprar</a></li>
+        <li><a href="#faq">Perguntas frequentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Para autores</h3>
+      <ul>
+        <li><a href="autor.html">Publique seu livro</a></li>
+        <li><a href="#autores">Quanto o autor ganha</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fale com a loja</h3>
+      <ul>
+        <li><a href="https://wa.me/5584994552915" target="_blank" rel="noopener">WhatsApp da loja</a></li>
+        <li><a href="https://www.instagram.com/nando78939/" target="_blank" rel="noopener">Instagram @nando78939</a></li>
+        <li><a href="radio.html">Rádio Estante</a></li>
+        <li><button id="btnConvTop" type="button" style="border:0;padding:0;min-height:0;color:var(--teal);font-weight:600">Conversor de fotos grátis</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="termos"><strong>Termos resumidos:</strong> pagamento por Pix para a chave da loja, com confirmação manual; entrega digital do ebook em PDF por WhatsApp ou e-mail após a confirmação. Autores publicam apenas obras próprias e recebem R$ 6,00 por venda, pagos por Pix, sem exclusividade. Prévias de até 5 páginas são apenas demonstração.</p>
 </footer>
 </div>
 
@@ -357,21 +448,33 @@ function renderShelf(){
 function renderChips(){
  var cats=["Todos"].concat(seed.map(function(b){return b.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
  $("chips").innerHTML=cats.map(function(c){return '<button class="chip" type="button" data-cat="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join("");
+ var nomes={"Todos":"Todos os livros","Combos":"Combos","Saga do Tico":"Tico","Saga da Luna":"Luna","Saga do Dragãozinho":"Dragãozinho","Saga do Milo":"Milo","Saga da Princesa das Marés":"Princesa das Marés","Capítulos 8-12 anos":"Clara (8-12 anos)"};
+ $("catstrip").innerHTML=cats.map(function(c){return '<button type="button" data-catnav="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(nomes[c]||c)+'</button>'}).join("");
+}
+function cardHtml(b){
+ return '<article class="book'+(b.selo?' destaque':'')+'">'+capaHtml(b)+
+ (b.selo?'<span class="selo">'+esc(b.selo)+'</span>':'')+
+ '<h3>'+esc(b.t)+'</h3><div class="meta">'+esc(b.a)+' · '+esc(b.c)+' · ebook em PDF</div>'+
+ (b.d?'<div class="desc">'+esc(b.d)+'</div>':'')+
+ '<button class="previa" type="button" data-previa="'+b.id+'" aria-label="Ver prévia de '+esc(b.t)+'">👀 Ver prévia (5 páginas)</button>'+
+ '<div class="buy"><span>'+(b.de?'<span class="de">'+brl(b.de)+'</span>':'')+'<span class="price">'+brl(b.p)+'</span></span>'+
+ '<button class="pri" type="button" data-add="'+b.id+'" aria-label="Comprar '+esc(b.t)+'">Comprar</button></div></article>';
+}
+function renderRail(el,ids){
+ $(el).innerHTML=ids.map(function(id){return seed.filter(function(x){return x.id===id})[0]}).filter(Boolean).map(cardHtml).join("");
+}
+function renderRails(){
+ renderRail("railDestaques",[201,202,301]);
+ renderRail("railNovidades",[608,607,606,605,509,508,507,506]);
+ renderRail("railProcurados",[1,101,2,102,20,107,3,14]);
 }
 function renderGrid(){
  var q=($("q").value||"").toLowerCase(),sort=$("sort").value;
  var list=seed.filter(function(b){return (cat==="Todos"||b.c===cat)&&(!q||(b.t+" "+b.a+" "+b.c+" "+(b.d||"")).toLowerCase().indexOf(q)>-1)});
  if(sort==="asc")list=list.slice().sort(function(x,y){return x.p-y.p});
  if(sort==="desc")list=list.slice().sort(function(x,y){return y.p-x.p});
- $("grid").innerHTML=list.length?list.map(function(b){
-  return '<article class="book'+(b.selo?' destaque':'')+'">'+capaHtml(b)+
-  (b.selo?'<span class="selo">'+esc(b.selo)+'</span>':'')+
-  '<h3>'+esc(b.t)+'</h3><div class="meta">'+esc(b.a)+' · '+esc(b.c)+' · ebook em PDF</div>'+
-  (b.d?'<div class="desc">'+esc(b.d)+'</div>':'')+
-  '<button class="previa" type="button" data-previa="'+b.id+'" aria-label="Ver prévia de '+esc(b.t)+'">👀 Ver prévia (5 páginas)</button>'+
-  '<div class="buy"><span>'+(b.de?'<span class="de">'+brl(b.de)+'</span>':'')+'<span class="price">'+brl(b.p)+'</span></span>'+
-  '<button class="pri" type="button" data-add="'+b.id+'" aria-label="Comprar '+esc(b.t)+'">Comprar</button></div></article>';
- }).join(""):'<p class="empty">Nenhum ebook encontrado. Tente outra busca ou categoria.</p>';
+ $("contagem").textContent=list.length+(list.length===1?" livro":" livros");
+ $("grid").innerHTML=list.length?list.map(cardHtml).join(""):'<p class="empty">Nenhum ebook encontrado. Tente outra busca ou categoria.</p>';
 }
 var previaId=null,previaPag=1;
 function mostrarPrevia(){var b=seed.filter(function(x){return x.id===previaId})[0];if(!b)return;$("previaT").textContent="Prévia — "+b.t;$("previaSub").textContent=(previaId===201?"Páginas do Livro 1 da saga. ":previaId===202?"Páginas do Livro 1 da saga. ":"")+"Até 5 páginas de demonstração.";$("previaImg").src="previas/"+previaId+"-"+previaPag+".jpg";$("previaImg").alt="Página "+previaPag+" de demonstração de "+b.t;$("previaNum").textContent=previaPag+" de 5";$("previaAnt").disabled=previaPag<=1;$("previaProx").disabled=previaPag>=5}
@@ -389,16 +492,19 @@ function renderCart(){
   return '<div class="row"><span>'+esc(b.t)+'</span><span>'+brl(b.p)+' <button type="button" data-rm="'+b.id+'" aria-label="Remover '+esc(b.t)+'">×</button></span></div>';
  }).join(""):'<p class="empty">Seu carrinho está vazio. Escolha um ebook para começar.</p>';
 }
-function all(){renderShelf();renderChips();renderGrid();renderCart()}
+function all(){renderShelf();renderChips();renderRails();renderGrid();renderCart()}
 
 document.addEventListener("click",function(e){
- var t=e.target.closest("[data-add],[data-rm],[data-cat],[data-previa]");if(!t)return;
+ var t=e.target.closest("[data-add],[data-rm],[data-cat],[data-catnav],[data-previa]");if(!t)return;
  if(t.dataset.add){var id=+t.dataset.add;if(cart.indexOf(id)>-1)toast("Este ebook já está no carrinho");else{cart.push(id);save();renderCart();toast("Adicionado ao carrinho ✓")}}
  if(t.dataset.rm){cart=cart.filter(function(i){return i!==+t.dataset.rm});save();renderCart()}
  if(t.dataset.cat){cat=t.dataset.cat;renderChips();renderGrid()}
+ if(t.dataset.catnav){cat=t.dataset.catnav;renderChips();renderGrid();$("catalogo").scrollIntoView({behavior:"smooth"})}
  if(t.dataset.previa){abrirPrevia(+t.dataset.previa)}
 });
-$("q").addEventListener("input",renderGrid);
+$("q").addEventListener("input",function(){$("qTop").value=this.value;renderGrid()});
+$("qTop").addEventListener("input",function(){$("q").value=this.value;renderGrid()});
+$("formBusca").addEventListener("submit",function(e){e.preventDefault();$("q").value=$("qTop").value;renderGrid();$("catalogo").scrollIntoView({behavior:"smooth"})});
 $("sort").addEventListener("change",renderGrid);
 $("btnCart").onclick=function(){renderCart();$("dCart").showModal()};
 $("closeCart").onclick=function(){$("dCart").close()};
@@ -442,6 +548,7 @@ $("sendSell").onclick=function(){
  $("dSell").close();
  enviar("Publicar ebook: "+t,body);
 };
+$("btnWaTop").onclick=function(){$("btnWa").click()};
 $("btnWa").onclick=function(){
  if(WHATSAPP_LOJA)go("https://wa.me/"+WHATSAPP_LOJA+"?text="+encodeURIComponent("Olá! Vim pela loja Estante e quero saber mais sobre os ebooks."));
  else go("mailto:"+EMAIL_LOJA+"?subject="+encodeURIComponent("Loja Estante")+"&body="+encodeURIComponent("Olá! Vim pela loja Estante e quero saber mais sobre os ebooks."));
