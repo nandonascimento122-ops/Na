@@ -126,6 +126,41 @@ footer a{text-decoration:none}
 .termos{border-top:1px solid var(--line);padding-top:14px;font-size:.86rem}
 @media(max-width:860px){header{flex-wrap:wrap}.buscaTopo{order:3;flex-basis:100%}.autorBanner{grid-template-columns:1fr;padding:26px 20px}.rail{grid-auto-columns:minmax(160px,72vw)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Correção mobile 2026-12-19: sem rolagem horizontal ("site meio de lado") ===== */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+.wrap,.topbar,header,nav,.hero,.shelf,section.bloco,.rail,.catstrip,.grid,.book,.confianca,.autorBanner,footer{min-width:0}
+.buscaTopo input,.tools input{min-width:0}
+.tools select{max-width:100%}
+.rail,.catstrip{max-width:100%;overscroll-behavior-x:contain}
+.catstrip{flex-wrap:nowrap;justify-content:flex-start}
+.spine{min-width:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+.buy{flex-wrap:wrap}
+.buy>span{flex:0 1 auto;min-width:0}
+.buy button{flex:1 1 88px;min-width:0;padding:10px 8px}
+.book h3,.meta,.desc,footer,details p{overflow-wrap:break-word}
+.provas{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.passos{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.confianca{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+footer .cols{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.cta>*{max-width:100%;white-space:normal;text-align:center}
+.strip>*{min-width:0;max-width:100%}
+@media(max-width:480px){
+ .wrap{padding:0 14px}
+ .topbar{margin:0 -14px;padding:0 14px}
+ header{gap:8px}
+ nav{flex:1 1 auto;min-width:0}
+ nav button{padding:9px 10px;font-size:.88rem}
+ .logo{font-size:1.35rem}
+ .buscaTopo button{padding:12px 14px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(min(142px,100%),1fr));gap:12px}
+ .book{padding:11px}
+ .price{font-size:1.08rem}
+ .previa{padding:9px 6px;font-size:.88rem}
+ .hero h1{font-size:2.15rem}
+}
 </style>
 </head>
 <body>
