@@ -13,6 +13,7 @@
 <meta property="og:description" content="Venda seu ebook na Estante e ganhe R$ 6,00 por venda, pago por Pix. Sem exclusividade, sem taxa para entrar.">
 <meta property="og:url" content="https://converterfoto.com.br/autor.html">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://converterfoto.com.br/capa-clipe-aprovado.jpg">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2314213d'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f2a900' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +62,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .termos{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
 .termos li{margin:10px 0;color:var(--mute)}
 .termos b{color:var(--ink)}
+
+.clipe-destaque{padding:26px 0 6px;text-align:center}
+.clipe-destaque h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+.clipe-destaque h2 em{color:var(--teal);font-style:normal}
+.clipe-destaque p{color:var(--mute);margin:0 auto 16px;max-width:56ch}
+.clipe-destaque video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#14213d;box-shadow:0 18px 40px rgba(20,33,61,.25)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--mute);font-size:.95rem}
 </style>
 </head>
@@ -70,6 +77,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
   <a class="logo" href="./">Estante<small>ebooks de quem escreve</small></a>
   <a href="./">← Voltar à loja</a>
 </header>
+
+
+<section class="clipe-destaque" aria-labelledby="clipe-titulo">
+  <h2 id="clipe-titulo">Como funciona <em>a Estante?</em></h2>
+  <p>Veja o vídeo: envie capa e PDF pelo WhatsApp, aguarde a análise em até 5 dias úteis e receba <strong>R$ 6,00 por venda</strong> via Pix. Sem taxa e sem exclusividade.</p>
+  <video controls playsinline preload="metadata" poster="capa-clipe-aprovado.jpg">
+    <source src="como-funciona-estante-aprovado.mp4" type="video/mp4">
+    Seu navegador não reproduz vídeo. Resumo: envie capa e PDF pelo WhatsApp, aguarde a análise em até 5 dias úteis e receba R$ 6,00 por venda via Pix.
+  </video>
+</section>
 
 <div class="hero">
   <h1>Publique seu ebook na Estante e ganhe <em>R$ 6,00 por venda</em></h1>
