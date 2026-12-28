@@ -227,6 +227,12 @@ footer .cols{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
   <div class="rail" id="railProcurados"></div>
 </section>
 
+<section class="bloco" id="novosAutores" hidden>
+  <div class="blocoHead"><h2>Novos autores</h2><span class="meta">publicados na Estante</span></div>
+  <p class="sub">Livros novos de autores independentes, com compra por Pix e entrega na hora.</p>
+  <div class="grid" id="gridNovosAutores"></div>
+</section>
+
 <section class="bloco" id="catalogo">
   <div class="blocoHead"><h2>Catálogo completo</h2><span class="meta" id="contagem"></span></div>
   <p class="sub">Escolha por saga ou busque pelo tema que seu filho está vivendo: medo do escuro, raiva, ciúme, primeiro dia de escola...</p>
@@ -414,6 +420,7 @@ var COLORS=["#0f766e","#b4453a","#3b4fa0","#7a4a9e","#8a6a12","#1f6b3a","#a1366b
 function livro(id,t,c,p,desc,selo,de){return{id:id,t:t,a:"Willy Wonka",c:c,p:p,d:desc||"",selo:selo||"",de:de||0}}
 var PIX_MAP={"1": 2, "2": 3, "3": 4, "4": 5, "5": 6, "6": 7, "7": 8, "8": 9, "9": 10, "10": 11, "11": 12, "12": 13, "13": 14, "14": 15, "15": 16, "16": 17, "17": 18, "18": 19, "19": 20, "20": 21, "101": 22, "102": 23, "103": 24, "104": 25, "105": 26, "106": 27, "107": 28, "201": 114, "202": 115, "301": 29, "401": 30, "402": 31, "403": 32, "404": 33, "405": 34, "406": 35, "407": 36, "408": 37, "501": 38, "502": 39, "503": 40, "504": 41, "505": 42, "506": 43, "507": 44, "508": 45, "509": 46, "601": 47, "602": 48, "603": 49, "604": 50, "605": 51, "606": 52, "607": 53, "608": 54, "609": 55, "610": 56, "701": 57, "702": 58, "703": 59, "704": 60, "705": 61, "706": 62, "707": 63, "708": 64, "709": 65, "710": 66, "801": 67, "802": 68, "803": 69, "804": 70, "805": 71, "806": 72, "807": 73, "808": 74, "809": 75, "810": 76, "811": 77, "901": 78, "902": 79, "903": 80, "1001": 81, "1002": 82, "1003": 83, "1101": 84, "1102": 85, "1103": 86, "1104": 87, "1105": 88, "1106": 89, "1107": 90, "1108": 91, "1109": 92, "1110": 93, "1111": 94, "1112": 95, "1113": 96, "1114": 97, "1115": 98, "1116": 99, "1117": 100, "1118": 101, "1119": 102, "1120": 103, "1121": 104, "1122": 105, "1123": 106, "1124": 107, "1125": 108, "1126": 109, "1127": 110, "1128": 111, "1129": 112, "1130": 113};var PIX_IDS=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 101, 102, 103, 104, 105, 106, 107, 201, 202, 301, 401, 402, 403, 404, 405, 406, 407, 408, 501, 502, 503, 504, 505, 506, 507, 508, 509, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 901, 902, 903, 1001, 1002, 1003, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 1113, 1114, 1115, 1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126, 1127, 1128, 1129, 1130];
 function temPix(id){return PIX_IDS.indexOf(id)>=0}function pixUrl(id){return PIX_MAP[id]?"https://estante-autor.onrender.com/comprar/"+PIX_MAP[id]:"https://estante-autor.onrender.com/loja/"+id}
+function normBusca(x){return String(x==null?"":x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 var seed=[
  livro(201,"As Estrelas Corajosas do Pou — Saga completa (20 ebooks)","Combos",99.9,"Os 20 livros do coelhinho Pou sobre emoções: medo, raiva, saudade, ciúme e coragem. Para 3 a 6 anos.","MAIS VENDIDO",198),
  livro(202,"Luna e o Mapa das Estrelas Perdidas — Saga completa (7 ebooks)","Combos",49.9,"A saga completa da exploradora Luna e da raposinha Fagulha em busca das sete estrelas apagadas. Para 3 a 6 anos.","SAGA COMPLETA",69.3),
@@ -577,8 +584,8 @@ function renderRails(){
  renderRail("railProcurados",[1,101,2,102,20,107,3,14]);
 }
 function renderGrid(){
- var q=($("q").value||"").toLowerCase(),sort=$("sort").value;
- var list=seed.filter(function(b){return (cat==="Todos"||b.c===cat)&&(!q||(b.t+" "+b.a+" "+b.c+" "+(b.d||"")).toLowerCase().indexOf(q)>-1)});
+ var q=normBusca($("q").value||"").trim(),sort=$("sort").value;
+ var list=seed.filter(function(b){return (cat==="Todos"||b.c===cat)&&(!q||normBusca(b.t+" "+b.a+" "+b.c+" "+(b.d||"")).indexOf(q)>-1)});
  if(sort==="asc")list=list.slice().sort(function(x,y){return x.p-y.p});
  if(sort==="desc")list=list.slice().sort(function(x,y){return y.p-x.p});
  $("contagem").textContent=list.length+(list.length===1?" livro":" livros");
@@ -617,7 +624,7 @@ $("sort").addEventListener("change",renderGrid);
 $("btnCart").onclick=function(){renderCart();$("dCart").showModal()};
 $("closeCart").onclick=function(){$("dCart").close()};
 $("btnCombo").onclick=function(){if(cart.indexOf(201)<0){cart.push(201);save();renderCart()}renderCart();$("dCart").showModal()};
-$("checkoutPix").onclick=function(){if(!cart.length){toast("Seu carrinho está vazio");return}if(cart.some(function(id){return !temPix(id)})){toast("Pix automático só nos livros marcados; finalize pelo WhatsApp");return}location.href="https://estante-autor.onrender.com/carrinho?ids="+cart.join(",")};
+$("checkoutPix").onclick=function(){if(!cart.length){toast("Seu carrinho está vazio");return}if(cart.some(function(id){return !temPix(id)})){toast("Pix automático só nos livros marcados; finalize pelo WhatsApp");return}location.href="https://estante-autor.onrender.com/carrinho?ids="+cart.join(",")+(function(){try{var l=localStorage.getItem("estante_lang");return l&&l!=="pt"?"&lang="+l:""}catch(e){return ""}})()};
 $("checkout").onclick=function(){
  if(!cart.length){toast("Seu carrinho está vazio");return}
  $("pixTotal").textContent=$("total").textContent;
@@ -706,6 +713,199 @@ $("convGo").onclick=function(){
 };
 all();
 </script>
+<script>(function(){function esc2(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}function brl2(v){return "R$ "+Number(v||0).toFixed(2).replace(".",",")}function norm2(x){return String(x==null?"":x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function filtrarNovos(){var sec=document.getElementById("novosAutores");if(!sec)return;var inp=document.getElementById("qTop")||document.getElementById("q");var q=norm2(inp?inp.value:"").trim();var algum=false;var cards=sec.querySelectorAll("[data-busca]");for(var i=0;i<cards.length;i++){var ok=!q||cards[i].getAttribute("data-busca").indexOf(q)>-1;cards[i].style.display=ok?"":"none";if(ok)algum=true}sec.hidden=!algum}["q","qTop"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",filtrarNovos)});fetch("https://estante-autor.onrender.com/api/livros",{cache:"no-store"}).then(function(r){return r.json()}).then(function(livros){if(!livros||!livros.length)return;document.getElementById("gridNovosAutores").innerHTML=livros.map(function(l){return '<article class="book" data-busca="'+esc2(norm2(l.titulo+" "+l.autor+" "+(l.genero||"")+" "+(l.faixa||"")))+'"><img class="cimg" loading="lazy" src="'+esc2(l.capa_url)+'" alt="Capa de '+esc2(l.titulo)+'">'+'<span class="selo">Novo autor</span><h3>'+esc2(l.titulo)+'</h3>'+'<div class="meta">'+esc2(l.autor)+(l.genero?' · '+esc2(l.genero):"")+(l.faixa?' · '+esc2(l.faixa):"")+' · ebook em PDF</div>'+(l.sinopse?'<div class="desc">'+esc2(l.sinopse)+'</div>':"")+'<div class="buy"><span class="price">'+brl2(l.preco)+'</span>'+'<a href="'+esc2(l.comprar_url)+'"><button class="pri" type="button">Comprar com Pix</button></a></div></article>'}).join("");filtrarNovos();}).catch(function(){});})();</script>
 <script>try{fetch("https://estante-autor.onrender.com/visita?p=home",{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(function(){})}catch(e){}</script>
+<script id="estante-i18n">(function(){
+var D={
+"EBOOKS DE QUEM ESCREVE":["EBOOKS BY THOSE WHO WRITE","EBOOKS DE QUIENES ESCRIBEN"],
+"Buscar":["Search","Buscar"],"Publique seu livro":["Publish your book","Publica tu libro"],
+"Carrinho (":["Cart (","Carrito ("],
+"Como funciona":["How does","¿Cómo funciona"],"a Estante?":["Estante work?","la Estante?"],
+"Publique seu livro você mesmo, igual nas grandes plataformas. Conta grátis e":["Publish your book yourself, just like on the big platforms. Free account and","Publica tu libro tú mismo, como en las grandes plataformas. Cuenta gratis y"],
+"via Pix.":["per sale via Pix.","por venta vía Pix."],
+"Criar minha conta e publicar meu livro":["Create my account and publish my book","Crear mi cuenta y publicar mi libro"],
+"Histórias que abraçam as":["Stories that embrace children's","Historias que abrazan las"],
+"emoções":["emotions","emociones"],"das crianças.":[".","de los niños."],
+"Ebooks infantis ilustrados a partir de":["Illustrated children's ebooks from","Ebooks infantiles ilustrados desde"],
+"Ver os livros":["See the books","Ver los libros"],
+"Saga do Pou completa: R$ 99,90":["Complete Pou saga: R$ 99.90","Saga completa de Pou: R$ 99,90"],
+"📻 Ouvir a Rádio Estante":["📻 Listen to Estante Radio","📻 Escuchar Radio Estante"],
+"Pagamento por Pix":["Pix payment","Pago por Pix"],
+"Sem cartão e sem cadastro: pague com Pix na finalização.":["No card and no sign-up: pay with Pix at checkout.","Sin tarjeta y sin registro: paga con Pix al finalizar."],
+"Entrega digital":["Digital delivery","Entrega digital"],
+"Após a confirmação do Pix, o ebook chega no seu WhatsApp ou e-mail.":["After Pix confirmation, the ebook arrives on your WhatsApp or email.","Tras la confirmación del Pix, el ebook llega a tu WhatsApp o correo."],
+"Prévia grátis":["Free preview","Vista previa gratis"],
+"Veja até 5 páginas de cada ebook antes de comprar.":["See up to 5 pages of each ebook before buying.","Mira hasta 5 páginas de cada ebook antes de comprar."],
+"Autor ganha R$ 6,00":["Authors earn R$ 6.00","El autor gana R$ 6,00"],
+"Quem escreve recebe R$ 6,00 por venda, pagos por Pix.":["Writers receive R$ 6.00 per sale, paid via Pix.","Quien escribe recibe R$ 6,00 por venta, pagados por Pix."],
+"Destaques da Estante":["Estante highlights","Destacados de Estante"],
+"Ver catálogo completo →":["See full catalog →","Ver catálogo completo →"],
+"As sagas completas com desconto e o livro de capítulos para leitores de 8 a 12 anos.":["Complete sagas at a discount and the chapter book for readers aged 8 to 12.","Las sagas completas con descuento y el libro de capítulos para lectores de 8 a 12 años."],
+"Novidades":["New releases","Novedades"],"Ver tudo →":["See all →","Ver todo →"],
+"Os lançamentos mais recentes: Princesa das Marés e os capítulos finais do Milo.":["The latest releases: Princesa das Marés and Milo's final chapters.","Los lanzamientos más recientes: Princesa das Marés y los capítulos finales de Milo."],
+"Mais procurados":["Most wanted","Más buscados"],
+"Os queridinhos para ler antes de dormir: Pou e Luna, sobre emoções e coragem.":["Bedtime favorites: Pou and Luna, about emotions and courage.","Los favoritos para leer antes de dormir: Pou y Luna, sobre emociones y valentía."],
+"Novos autores":["New authors","Nuevos autores"],
+"publicados na Estante":["published on Estante","publicados en Estante"],
+"Livros novos de autores independentes, com compra por Pix e entrega na hora.":["New books by independent authors, with Pix checkout and instant delivery.","Libros nuevos de autores independientes, con compra por Pix y entrega inmediata."],
+"Novo autor":["New author","Nuevo autor"],
+"Catálogo completo":["Full catalog","Catálogo completo"],
+"Escolha por saga ou busque pelo tema que seu filho está vivendo: medo do escuro, raiva, ciúme, primeiro dia de escola...":["Choose by saga or search the theme your child is going through: fear of the dark, anger, jealousy, first day of school...","Elige por saga o busca el tema que vive tu hijo: miedo a la oscuridad, enojo, celos, primer día de escuela..."],
+"Em destaque":["Featured","Destacados"],"Menor preço":["Lowest price","Menor precio"],"Maior preço":["Highest price","Mayor precio"],
+"Todos":["All","Todos"],"Todos os livros":["All books","Todos los libros"],"Combos":["Bundles","Combos"],
+"Conversor de fotos grátis":["Free photo converter","Conversor de fotos gratis"],
+"Troque JPG, PNG e WebP e reduza o peso da foto. Tudo no seu aparelho: a foto não sai daqui.":["Convert JPG, PNG and WebP and shrink your photo. All on your device: your photo never leaves it.","Convierte JPG, PNG y WebP y reduce el peso de la foto. Todo en tu dispositivo: la foto no sale de aquí."],
+"Abrir conversor":["Open converter","Abrir conversor"],
+"Como comprar":["How to buy","Cómo comprar"],
+"Sem cadastro e sem cartão. Em 3 passos:":["No sign-up and no card. In 3 steps:","Sin registro y sin tarjeta. En 3 pasos:"],
+"Escolha os livros":["Choose your books","Elige los libros"],
+"Toque em “Comprar com Pix” no livro que você quer.":["Tap “Buy with Pix” on the book you want.","Toca “Comprar con Pix” en el libro que quieres."],
+"Envie o pedido e pague o Pix":["Send the order and pay the Pix","Envía el pedido y paga el Pix"],
+"Informe nome, e-mail e CPF, escaneie o QR Code Pix e pague no seu banco. Sem cadastro.":["Enter name, email and CPF, scan the Pix QR code and pay in your bank app. No sign-up.","Informa nombre, correo y CPF, escanea el código QR Pix y paga en tu banco. Sin registro."],
+"Receba e leia":["Receive and read","Recibe y lee"],
+"Envie o comprovante na mesma conversa e receba o ebook em PDF no WhatsApp ou e-mail.":["Send the receipt in the same chat and receive the PDF ebook on WhatsApp or email.","Envía el comprobante en la misma conversación y recibe el ebook en PDF por WhatsApp o correo."],
+"Escreveu um livro? Publique na Estante.":["Wrote a book? Publish on Estante.","¿Escribiste un libro? Publica en Estante."],
+"Você ganha":["You earn","Ganas"],"por venda, pagos por Pix":["per sale, paid via Pix","por venta, pagados por Pix"],
+"Perguntas frequentes":["Frequently asked questions","Preguntas frecuentes"],
+"Destaques":["Highlights","Destacados"],"Loja":["Store","Tienda"],"Para autores":["For authors","Para autores"],
+"Quanto o autor ganha":["How much authors earn","Cuánto gana el autor"],
+"Fale com a loja":["Talk to the store","Habla con la tienda"],
+"WhatsApp da loja":["Store WhatsApp","WhatsApp de la tienda"],
+"Rádio Estante":["Estante Radio","Radio Estante"],"📻 Rádio":["📻 Radio","📻 Radio"],
+"Falar com a loja":["Talk to the store","Hablar con la tienda"],
+"Prévia":["Preview","Vista previa"],
+"Veja até 5 páginas de demonstração.":["See up to 5 preview pages.","Mira hasta 5 páginas de demostración."],
+"← Anterior":["← Previous","← Anterior"],"Próxima →":["Next →","Siguiente →"],
+"Fechar":["Close","Cerrar"],"Comprar com Pix":["Buy with Pix","Comprar con Pix"],
+"+ Carrinho":["+ Cart","+ Carrito"],"Comprar":["Buy","Comprar"],
+"👀 Ver prévia (5 páginas)":["👀 Preview (5 pages)","👀 Vista previa (5 páginas)"],
+"Seu carrinho":["Your cart","Tu carrito"],"Total":["Total","Total"],
+"Continuar comprando":["Keep shopping","Seguir comprando"],
+"Pagar com Pix":["Pay with Pix","Pagar con Pix"],
+"Finalizar pelo WhatsApp":["Finish via WhatsApp","Finalizar por WhatsApp"],
+"Seu carrinho está vazio. Escolha um ebook para começar.":["Your cart is empty. Choose an ebook to get started.","Tu carrito está vacío. Elige un ebook para empezar."],
+"Nenhum ebook encontrado. Tente outra busca ou categoria.":["No ebooks found. Try another search or category.","No se encontraron ebooks. Prueba otra búsqueda o categoría."],
+"Adicionado ao carrinho ✓":["Added to cart ✓","Agregado al carrito ✓"],
+"Este ebook já está no carrinho":["This ebook is already in your cart","Este ebook ya está en el carrito"],
+"Seu carrinho está vazio":["Your cart is empty","Tu carrito está vacío"],
+"Pix automático só nos livros marcados; finalize pelo WhatsApp":["Automatic Pix only on marked books; finish via WhatsApp","Pix automático solo en los libros marcados; finaliza por WhatsApp"],
+"Preencha seus dados. Depois envie o pedido e faça o Pix.":["Fill in your details. Then send the order and make the Pix payment.","Completa tus datos. Después envía el pedido y haz el Pix."],
+"Seu nome":["Your name","Tu nombre"],
+"Seu e-mail ou WhatsApp (para receber o ebook)":["Your email or WhatsApp (to receive the ebook)","Tu correo o WhatsApp (para recibir el ebook)"],
+"Valor":["Amount","Valor"],"Voltar":["Back","Volver"],
+"Enviar pedido e ver a chave Pix":["Send order and see the Pix key","Enviar pedido y ver la clave Pix"],
+"Chave Pix da loja (e-mail)":["Store Pix key (email)","Clave Pix de la tienda (correo)"],
+"Copiar chave":["Copy key","Copiar clave"],"Já paguei":["I already paid","Ya pagué"],
+"Chave Pix copiada ✓":["Pix key copied ✓","Clave Pix copiada ✓"],
+"Selecione e copie a chave":["Select and copy the key","Selecciona y copia la clave"],
+"Preencha seu nome e e-mail ou WhatsApp":["Enter your name and email or WhatsApp","Completa tu nombre y correo o WhatsApp"],
+"Obrigado! Mande o comprovante do Pix na conversa do pedido.":["Thank you! Send the Pix receipt in the order chat.","¡Gracias! Envía el comprobante del Pix en la conversación del pedido."],
+"Enviar para a loja":["Send to the store","Enviar a la tienda"],
+"Escolha como enviar. A mensagem já vai pronta.":["Choose how to send. The message is ready to go.","Elige cómo enviar. El mensaje ya va listo."],
+"Cancelar":["Cancel","Cancelar"],
+"Publicar ebook na Estante":["Publish an ebook on Estante","Publicar ebook en Estante"],
+"Título do livro":["Book title","Título del libro"],"Autor":["Author","Autor"],
+"Categoria":["Category","Categoría"],"Preço (R$)":["Price (R$)","Precio (R$)"],
+"Seu e-mail ou WhatsApp":["Your email or WhatsApp","Tu correo o WhatsApp"],
+"Converter":["Convert","Convertir"],"Baixar":["Download","Descargar"],
+"Convertendo...":["Converting...","Convirtiendo..."],
+": a saga do Pou, com 20 livros sobre medo, raiva, saudade e coragem para crianças de 3 a 6 anos, a saga da Luna e muito mais. Pague com Pix e receba no seu WhatsApp ou e-mail.":[": the Pou saga, with 20 books about fear, anger, longing and courage for children aged 3 to 6, the Luna saga and much more. Pay with Pix and receive it on WhatsApp or email.",": la saga de Pou, con 20 libros sobre miedo, enojo, nostalgia y valentía para niños de 3 a 6 años, la saga de Luna y mucho más. Paga con Pix y recíbelo por WhatsApp o correo."],
+"Envie seu ebook, passe pela aprovação da loja e comece a vender para leitores de todo o Brasil. Sem taxa de entrada e sem exclusividade: seu livro pode estar em outras lojas ao mesmo tempo.":["Send your ebook, pass the store review and start selling to readers all over Brazil. No entry fee and no exclusivity: your book can be in other stores at the same time.","Envía tu ebook, pasa la aprobación de la tienda y empieza a vender a lectores de todo Brasil. Sin cuota de entrada y sin exclusividad: tu libro puede estar en otras tiendas al mismo tiempo."],
+"Escolha pelo menos uma foto":["Choose at least one photo","Elige al menos una foto"]
+};
+var ATTRS={
+"Buscar livro, saga, tema ou autor...":["Search book, saga, theme or author...","Buscar libro, saga, tema o autor..."],
+"Buscar na Estante":["Search Estante","Buscar en Estante"],
+"Buscar por título, tema ou autor":["Search by title, theme or author","Buscar por título, tema o autor"],
+"Buscar ebook":["Search ebook","Buscar ebook"],
+"Ordenar":["Sort","Ordenar"],"Principal":["Main","Principal"],
+"Categorias e sagas":["Categories and sagas","Categorías y sagas"],
+"Categorias":["Categories","Categorías"],"Vantagens da loja":["Store benefits","Ventajas de la tienda"],
+"Para autores":["For authors","Para autores"],"Conversor de fotos":["Photo converter","Conversor de fotos"],
+"Página de demonstração do ebook":["Ebook preview page","Página de demostración del ebook"]
+};
+var lang="pt";
+try{var q=new URLSearchParams(location.search).get("lang");
+lang=(q||localStorage.getItem("estante_lang")||"pt").toLowerCase();
+if(["pt","en","es"].indexOf(lang)<0)lang="pt";
+localStorage.setItem("estante_lang",lang);}catch(e){}
+var orig=new WeakMap(),origAttr=new WeakMap();
+function tr(s){
+ if(lang==="pt")return s;
+ var i=lang==="en"?0:1,t=s.trim();
+ if(D[t])return s.replace(t,D[t][i]);
+ var m=t.match(/^(\d+) livros?$/);if(m)return s.replace(t,m[1]+(lang==="en"?(m[1]==="1"?" book":" books"):(m[1]==="1"?" libro":" libros")));
+ m=t.match(/^(\d+) de 5$/);if(m)return s.replace(t,m[1]+(lang==="en"?" of 5":" de 5"));
+ if(t.indexOf("ebook em PDF")>-1)return s.replace("ebook em PDF",lang==="en"?"PDF ebook":"ebook en PDF");
+ if(t==="NOVO")return s.replace(t,lang==="en"?"NEW":"NUEVO");
+ return s;
+}
+function walk(root){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+  var tag=p.nodeName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA")return NodeFilter.FILTER_REJECT;
+  if(p.closest&&p.closest("#langSel"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+ var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(function(n){
+  if(!orig.has(n))orig.set(n,n.nodeValue);
+  var o=orig.get(n),v=tr(o);
+  if(n.nodeValue!==v)n.nodeValue=v;});
+ var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[aria-label],[title]"):[];
+ Array.prototype.forEach.call(els,function(el){
+  ["placeholder","aria-label","title"].forEach(function(a){
+   if(!el.hasAttribute(a))return;
+   var key=a,store=origAttr.get(el)||{};
+   if(!(key in store)){store[key]=el.getAttribute(a);origAttr.set(el,store)}
+   var o=store[key],v=o;
+   if(lang!=="pt"&&ATTRS[o])v=ATTRS[o][lang==="en"?0:1];
+   else if(lang!=="pt"){var m=o.match(/^(Comprar com Pix|Adicionar ao carrinho|Comprar|Ver prévia de|Remover) (.+)$/);
+    if(m){var pre={"Comprar com Pix":["Buy with Pix","Comprar con Pix"],"Adicionar ao carrinho":["Add to cart","Agregar al carrito"],"Comprar":["Buy","Comprar"],"Ver prévia de":["Preview","Vista previa de"],"Remover":["Remove","Quitar"]}[m[1]];
+     v=pre[lang==="en"?0:1]+" "+m[2];}}
+   if(el.getAttribute(a)!==v)el.setAttribute(a,v);});});
+ // links p/ sistema levam o idioma
+ Array.prototype.forEach.call(document.querySelectorAll('a[href*="estante-autor.onrender.com"]'),function(a){
+  try{var u=new URL(a.href);if(lang==="pt")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);
+  if(a.href!==u.href)a.href=u.href;}catch(e){}});
+}
+function apply(){
+ document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+ var sel=document.getElementById("langSel");if(sel)sel.value=lang;
+ walk(document.body);
+}
+var nav=document.querySelector("header nav");
+if(nav&&!document.getElementById("langSel")){
+ var sel=document.createElement("select");sel.id="langSel";
+ sel.setAttribute("aria-label","Idioma / Language / Idioma");
+ sel.style.cssText="padding:9px 10px;border-radius:999px;font-weight:800;cursor:pointer";
+ sel.innerHTML='<option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option>';
+ sel.value=lang;
+ sel.addEventListener("change",function(){lang=sel.value;
+  try{localStorage.setItem("estante_lang",lang)}catch(e){}
+  apply();});
+ nav.appendChild(sel);
+}
+if(window.pixUrl&&!window.pixUrl.__i18n){
+ var oldPix=window.pixUrl;
+ window.pixUrl=function(id){var u=oldPix(id);
+  return lang==="pt"?u:u+(u.indexOf("?")>-1?"&":"?")+"lang="+lang;};
+ window.pixUrl.__i18n=true;
+}
+apply();
+var obs=new MutationObserver(function(muts){
+ obs.disconnect();
+ muts.forEach(function(m){
+  if(m.type==="characterData"){var n=m.target;
+   if(orig.has(n)&&n.nodeValue!==tr(orig.get(n)))orig.set(n,n.nodeValue);
+   walk(n.parentNode||document.body);}
+  else Array.prototype.forEach.call(m.addedNodes,function(n){
+   if(n.nodeType===1)walk(n);else if(n.nodeType===3)walk(n.parentNode);});});
+ obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
 </body>
 </html>
